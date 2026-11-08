@@ -1,7 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob, file } from "astro/loaders";
+import { z } from "astro/zod";
 
 const posts = defineCollection({
-  type: "content",
+  loader: glob({ base: "./src/content/posts", pattern: "**/*.{md,mdx}" }),
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
@@ -14,7 +16,7 @@ const posts = defineCollection({
 });
 
 const talks = defineCollection({
-  type: "data",
+  loader: glob({ base: "./src/content/talks", pattern: "**/*.json" }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
