@@ -1,7 +1,6 @@
 ---
 import "@styles/global.scss";
 import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
 
 const { pageTitle, pageSubtitle, ogImage } = Astro.props;
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
@@ -59,7 +58,6 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
     <main tabindex="-1" id="main-content">
       <slot />
     </main>
-    <Footer />
 
     <script>
       if ("serviceWorker" in navigator) {
