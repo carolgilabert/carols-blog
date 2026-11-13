@@ -16,8 +16,6 @@
     "@astrojs/rss": "^4.0.9",
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^7.4.7",
-    "markdown-it": "^14.1.0",
-    "sanitize-html": "^2.13.0",
     "sass": "^1.77.4",
     "typescript": "^5.4.5"
   },
