@@ -4,8 +4,8 @@
 @import "mixins";
 
 html {
-  background-color: var(--cream);
-  color: var(--brown);
+  background-color: var(--background);
+  color: var(--content);
 }
 
 #main-content {
@@ -21,17 +21,17 @@ li {
 
 th,
 td {
-  border: 0.1rem solid var(--brown);
+  border: 0.1rem solid var(--content);
   padding: 0.5rem;
 }
 
 a {
   color: inherit;
-  text-decoration: underline var(--brown);
+  text-decoration: underline var(--content);
 }
 
 a:hover {
-  text-decoration: underline wavy var(--coral);
+  text-decoration: underline wavy var(--highlight);
 }
 
 // This is a workaround, cause Astro image sets the original image's width and height

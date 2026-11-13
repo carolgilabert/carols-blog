@@ -2,4 +2,9 @@
   --cream: #f7f3e3;
   --brown: #412722;
   --coral: rgba(239, 95, 130, 0.6);
+
+  color-scheme: light dark;
+  --background: light-dark(var(--cream), var(--brown));
+  --content: light-dark(var(--brown), var(--cream));
+  --highlight: var(--coral);
 }
