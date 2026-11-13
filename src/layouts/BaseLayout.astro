@@ -22,7 +22,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
     <link
       rel="alternate"
       type="application/rss+xml"
-      href="/feed.xml"
+      href={new URL("feed.xml", Astro.site)}
       title="Carol.gg"
     />
 
