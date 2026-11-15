@@ -17,7 +17,8 @@
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^7.4.7",
     "sass": "^1.77.4",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "ultrahtml": "^1.7.0"
   },
   "homepage": "https://carol.gg",
   "repository": {
