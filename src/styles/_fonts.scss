@@ -12,22 +12,148 @@
 
 /* Font definitions */
 @font-face {
-  font-family: "CormorantGaramond";
-  src: url("/fonts/CormorantGaramond-VariableFont_wght.ttf") format("truetype");
-  font-weight: 300 700;
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
 }
 
 @font-face {
-  font-family: "CormorantGaramond";
-  src: url("/fonts/CormorantGaramond-Italic-VariableFont_wght.ttf")
-    format("truetype");
-  font-weight: 300 700;
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-light-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-regular-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-medium-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneDisplay";
+  src: url("/fonts/test-epicene-display-black-italic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-light-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-regular-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-medium-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EpiceneText";
+  src: url("/fonts/test-epicene-text-black-italic.woff2") format("woff2");
+  font-weight: 900;
   font-style: italic;
 }
 
 /* Font styles */
 body {
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: EpiceneText, Helvetica, Arial, sans-serif;
   font-size: var(--step-0);
 }
 
@@ -35,7 +161,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: CormorantGaramond, serif;
+  font-family: EpiceneDisplay, serif;
   line-height: 1.1;
   font-weight: 700;
   font-style: italic;
@@ -70,7 +196,7 @@ h4 {
 }
 
 .title {
-  font-family: CormorantGaramond, serif;
+  font-family: EpiceneDisplay, serif;
   line-height: 1.1;
   font-size: var(--step-2);
   font-weight: 500;
