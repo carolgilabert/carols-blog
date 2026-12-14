@@ -11,8 +11,9 @@ const tags = frontmatter.tags;
 <BaseLayout
   pageTitle={frontmatter.title}
   pageSubtitle={frontmatter.subtitle}
-  ogImage={frontmatter?.ogImage}
+  ogImage={frontmatter?.slug}
 >
+  <div id="progress-indicator"></div>
   <div class="h-entry">
     <h1 class="p-name">{frontmatter.title}</h1>
     <p class="p-summary"><em>{frontmatter.subtitle}</em></p>
@@ -68,7 +69,7 @@ const tags = frontmatter.tags;
     }
 
     .tag {
-      background-color: var(--green);
+      background-color: var(--highlight);
       cursor: pointer;
       padding: 0.5rem;
       border-radius: 0.25rem;
@@ -80,6 +81,30 @@ const tags = frontmatter.tags;
       &:hover {
         filter: brightness(0.9);
       }
+    }
+  }
+
+  #progress-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 0.5rem;
+    background-color: var(--highlight);
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    #progress-indicator {
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes grow-progress {
+    to {
+      transform: scaleX(1);
     }
   }
 </style>
