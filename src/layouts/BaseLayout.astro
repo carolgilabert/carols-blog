@@ -3,7 +3,12 @@ import "@styles/global.scss";
 import Header from "@components/Header.astro";
 
 const { pageTitle, pageSubtitle, ogImage } = Astro.props;
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
+import {
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  BASE_OG_IMAGE_NAME,
+} from "@consts";
 ---
 
 <!doctype html>
@@ -37,7 +42,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
     <meta property="og:locale" content="en_GB" />
     <meta
       property="og:image"
-      content={`${SITE_URL}/og-images/${ogImage ?? BASE_OG_IMAGE}`}
+      content={`${SITE_URL}/og/${ogImage ?? BASE_OG_IMAGE_NAME}.png`}
     />
     <!-- Twitter meta tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -49,7 +54,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, BASE_OG_IMAGE } from "@consts";
     />
     <meta
       name="twitter:image"
-      content={`${SITE_URL}${ogImage ?? BASE_OG_IMAGE}`}
+      content={`${SITE_URL}/og/${ogImage ?? BASE_OG_IMAGE_NAME}.png`}
     />
   </head>
 

@@ -13,8 +13,13 @@ type Props = CollectionEntry<"posts">;
 
 const post = Astro.props;
 const { Content } = await render(post);
+
+const frontmatter = {
+  ...post.data,
+  slug: post.id,
+};
 ---
 
-<BlogPostLayout frontmatter={post.data}>
+<BlogPostLayout frontmatter={frontmatter}>
   <Content />
 </BlogPostLayout>
