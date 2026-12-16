@@ -1,4 +1,4 @@
-import rss, { RSSFeedItem } from "@astrojs/rss";
+import rss, { type RSSFeedItem } from "@astrojs/rss";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import type { APIContext } from "astro";
 

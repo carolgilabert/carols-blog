@@ -3,9 +3,11 @@ import "@styles/code.css";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import MyHCard from "@components/MyHCard.astro";
 import Webmentions from "@components/Webmentions.astro";
+import type { CollectionEntry } from "astro:content";
 import { getDateString } from "@utils/date";
-const { frontmatter } = Astro.props;
-const tags = frontmatter.tags;
+const { frontmatter } = Astro.props as {
+  frontmatter: CollectionEntry<"posts">["data"] & { slug: string };
+};
 ---
 
 <BaseLayout
@@ -20,7 +22,7 @@ const tags = frontmatter.tags;
     <hr />
     <div class="body-small post-details">
       <div>
-        <time class="dt-published" datetime={frontmatter.date}>
+        <time class="dt-published" datetime={frontmatter.date.toISOString()}>
           {getDateString(frontmatter.date)}
         </time>
       </div>
@@ -30,9 +32,9 @@ const tags = frontmatter.tags;
       <div>
         <ul>
           {
-            tags.length > 0 && (
+            frontmatter.tags.length > 0 && (
               <li class="tag">
-                {tags.map((tag) => (
+                {frontmatter.tags.map((tag) => (
                   <a href={`/tags/${tag}`} class="p-category">
                     {tag}
                   </a>

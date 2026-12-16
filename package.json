@@ -19,7 +19,7 @@
     "astro": "^7.4.7",
     "sass": "^1.77.4",
     "satori": "^0.63.2",
-    "typescript": "^5.4.5",
+    "typescript": "^6.0.0",
     "ultrahtml": "^1.7.0"
   },
   "homepage": "https://carol.gg",

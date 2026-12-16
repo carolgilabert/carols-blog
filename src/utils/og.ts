@@ -122,7 +122,7 @@ function card(title: string, subtitle: string) {
 export async function renderOgPng(
   title: string,
   subtitle: string,
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const svg = await satori(card(title, subtitle), {
     width: 1200,
     height: 630,
@@ -130,5 +130,5 @@ export async function renderOgPng(
       { name: "EpiceneDisplay", data: fontData, weight: 500, style: "italic" },
     ],
   });
-  return new Resvg(svg).render().asPng();
+  return new Uint8Array(new Resvg(svg).render().asPng());
 }

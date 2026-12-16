@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob, file } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const posts = defineCollection({
@@ -11,7 +11,6 @@ const posts = defineCollection({
     date: z.coerce.date(),
     readingTime: z.string(),
     tags: z.array(z.string()),
-    ogImage: z.string().optional(),
   }),
 });
 
