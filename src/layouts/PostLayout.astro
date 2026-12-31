@@ -1,0 +1,108 @@
+---
+import type { MarkdownHeading } from "astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PostCard from "@components/PostCard.astro";
+import Toc from "@components/Toc.astro";
+import { UI } from "@consts";
+import { formatDate, getPosts, type Post } from "../posts";
+
+interface Props {
+  post: Post;
+  headings: MarkdownHeading[];
+}
+const { post, headings } = Astro.props;
+const { title, description, author, date, readingTime, tags, lang, color } =
+  post.data;
+const t = UI[lang];
+const alternate =
+  post.data.translation && `/posts/${post.data.translation.slug}/`;
+const more = (await getPosts(lang)).filter(({ slug }) => slug !== post.slug);
+---
+
+<BaseLayout {title} {description} {lang} {alternate} type="article">
+  <article class={`color-${color}`}>
+    <header class="article-header graph-paper">
+      <a class="button press" href={t.home}>← {t.allPosts}</a>
+      <ul class="chips" role="list" aria-label={t.tags}>
+        {tags.map((tag) => <li class="chip">{tag}</li>)}
+      </ul>
+      <h1>{title}</h1>
+      <p class="article-description">{description}</p>
+      <div class="article-meta spec">
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        <span>{readingTime} {t.read}</span>
+        <span>{t.by} {author}</span>
+        {
+          alternate && (
+            <a href={alternate} lang={lang === "en" ? "es" : "en"}>
+              {t.translation}
+            </a>
+          )
+        }
+      </div>
+    </header>
+    <div class="article-grid">
+      <aside>
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">{t.toc}</h2>
+          <Toc {headings} />
+        </nav>
+        <details class="toc-mobile">
+          <summary>{t.toc}</summary>
+          <Toc {headings} />
+        </details>
+      </aside>
+      <div class="prose"><slot /></div>
+    </div>
+  </article>
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">{t.more}</h2>
+    <ul class="card-grid" role="list">
+      {more.map((item) => <li><PostCard post={item} {lang} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  // Highlight the section being read, and open its subsections, in the sidebar.
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']"),
+  ];
+  const targets = links.flatMap((link) => {
+    const heading = document.getElementById(
+      decodeURIComponent(link.hash.slice(1)),
+    );
+    return heading ? [{ link, heading }] : [];
+  });
+
+  let current: HTMLAnchorElement | undefined;
+  const update = () => {
+    const next = targets.findLast(
+      ({ heading }) => heading.getBoundingClientRect().top <= 160,
+    )?.link;
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    current?.closest(".toc-section")?.classList.remove("is-active");
+    next?.setAttribute("aria-current", "location");
+    next?.closest(".toc-section")?.classList.add("is-active");
+    current = next;
+  };
+
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  update();
+
+  const mobile = document.querySelector<HTMLDetailsElement>(".toc-mobile");
+  mobile?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) mobile.open = false;
+  });
+</script>

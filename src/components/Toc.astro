@@ -1,0 +1,33 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+type Section = MarkdownHeading & { children: MarkdownHeading[] };
+
+const sections: Section[] = [];
+for (const heading of Astro.props.headings) {
+  if (heading.depth === 2) sections.push({ ...heading, children: [] });
+  else if (heading.depth === 3) sections.at(-1)?.children.push(heading);
+}
+---
+
+<ol class="toc-list" role="list">
+  {
+    sections.map((section) => (
+      <li class="toc-section">
+        <a href={`#${section.slug}`}>{section.text}</a>
+        {section.children.length > 0 && (
+          <ol class="toc-sub" role="list">
+            {section.children.map((child) => (
+              <li>
+                <a href={`#${child.slug}`}>{child.text}</a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </li>
+    ))
+  }
+</ol>

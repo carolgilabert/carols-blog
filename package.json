@@ -1,6 +1,6 @@
 {
-  "name": "carols-blog",
-  "author": "Carolina Gilabert <hello@carol.gg>",
+  "name": "dannys-blog",
+  "author": "Daniel Prol",
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
@@ -15,19 +15,20 @@
     "@astrojs/mdx": "^3.1.9",
     "@astrojs/rss": "^4.0.9",
     "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/outfit": "^6.0.1",
+    "@fontsource/dm-mono": "^6.0.1",
+    "@fontsource/lilita-one": "^6.0.0",
     "astro": "^4.16.16",
-    "markdown-it": "^14.1.0",
-    "sanitize-html": "^2.13.0",
-    "sass": "^1.77.4",
     "typescript": "^5.4.5"
   },
-  "homepage": "https://carol.gg",
+  "homepage": "https://blog.danielprol.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/carolgilabert/carols-blog.git"
+    "url": "git+https://github.com/dprol/dannys-blog.git"
   },
   "bugs": {
-    "url": "https://github.com/carolgilabert/carols-blog/issues"
+    "url": "https://github.com/dprol/dannys-blog/issues"
   },
   "keywords": [
     "astro",

@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PostCard from "@components/PostCard.astro";
+import { EMAIL, UI, type Lang } from "@consts";
+import { getPosts } from "../posts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const posts = await getPosts(lang);
+---
+
+<BaseLayout
+  title={t.siteTitle}
+  description={t.description}
+  lang={lang}
+  alternate={lang === "en" ? UI.es.home : UI.en.home}
+>
+  <section class="home graph-paper">
+    <div class="home-head">
+      <h1>{t.siteTitle}</h1>
+      <p>{t.description} {t.contact} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </div>
+    <ul class="card-grid" role="list">
+      {posts.map((post) => <li><PostCard post={post} lang={lang} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>

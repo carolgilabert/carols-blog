@@ -1,25 +1,16 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import robotDrawing from "@images/robot.png";
-
-const pageTitle = "404: Not Found";
-const pageSubtitle = "Whoops! Looks like you've hit a page that doesn't exist.";
 ---
 
-<BaseLayout pageTitle={pageTitle} pageSubtitle={pageSubtitle}>
-  <h1>Whoa!</h1>
-  <h2>There&apos;s nothing here</h2>
-
-  <Image
-    src={robotDrawing}
-    alt="Drawing of a robot looking surprised"
-    widths={[600, 900]}
-    sizes="(max-width: 600px) 600px, 900px"
-  />
-
-  <p>
-    Maybe try
-    <a href="/">here?</a>
-  </p>
+<BaseLayout
+  title="404: Not Found"
+  description="This page doesn't exist."
+  lang="en"
+  noindex
+>
+  <section class="home graph-paper">
+    <div class="home-head"><h1>Nothing here</h1></div>
+    <p>This page doesn't exist, or it's gone.</p>
+    <a class="button press" href="/">← All posts</a>
+  </section>
 </BaseLayout>

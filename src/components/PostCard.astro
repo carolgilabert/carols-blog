@@ -1,0 +1,25 @@
+---
+import { UI, type Lang } from "@consts";
+import { formatDate, type Post } from "../posts";
+
+interface Props {
+  post: Post;
+  lang: Lang;
+}
+const { post, lang } = Astro.props;
+const { title, description, date, readingTime, tags, color } = post.data;
+const foreign = post.data.lang !== lang;
+---
+
+<article class:list={["card", "press", `color-${color}`]}>
+  <div class="spec">
+    {tags.map((tag) => <span>{tag}</span>)}
+    {foreign && <span>{lang === "es" ? "en inglés" : "in Spanish"}</span>}
+  </div>
+  <h2 lang={post.data.lang}><a href={`/posts/${post.slug}/`}>{title}</a></h2>
+  <p lang={post.data.lang}>{description}</p>
+  <footer class="spec">
+    <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+    <span>{readingTime} {UI[lang].read}</span>
+  </footer>
+</article>

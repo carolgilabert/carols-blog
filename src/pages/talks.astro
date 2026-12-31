@@ -1,62 +1,34 @@
 ---
-import BaseLayout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { getDateString } from "@utils/date";
+import PageLayout from "@layouts/PageLayout.astro";
+import { formatDate } from "../posts";
 
 const talks = (await getCollection("talks")).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
-
-const pageTitle = "Talks";
-const pageSubtitle = "A list of talks I've given at various events.";
 ---
 
-<BaseLayout pageTitle={pageTitle} pageSubtitle={pageSubtitle}>
-  <h1>{pageTitle}</h1>
-  <ul class="no-style talk-list">
-    {
-      talks.map((talk) => (
-        <li class="talk">
-          <h2>{talk.data.title}</h2>
-          <time datetime={talk.data.date.toISOString()}>
-            📆 {getDateString(talk.data.date)}
+<PageLayout
+  title="Talks"
+  description="A list of talks I've given at various events."
+>
+  {
+    talks.map(({ data }) => (
+      <section>
+        <h2>{data.title}</h2>
+        <p class="article-meta spec">
+          <time datetime={data.date.toISOString()}>
+            {formatDate(data.date, "en")}
           </time>
-          &nbsp;·
-          <span>📍 {talk.data.event}</span>
-          <p>{talk.data.description}</p>
-          <ul class="no-style links">
-            {talk.data.links?.slides && (
-              <li>
-                🖼️&nbsp;
-                <a href={talk.data.links.slides}>Slides</a>
-              </li>
-            )}
-            {talk.data.links?.video && (
-              <li>
-                &nbsp;·&nbsp;📹&nbsp;
-                <a href={talk.data.links.video}>Video</a>
-              </li>
-            )}
-            {talk.data.links?.post && (
-              <li>
-                &nbsp;·&nbsp;📝&nbsp;
-                <a href={talk.data.links.post}>Post</a>
-              </li>
-            )}
-          </ul>
-        </li>
-      ))
-    }
-  </ul>
-</BaseLayout>
-
-<style lang="scss">
-  .talk-list {
-    .talk {
-      .links {
-        display: flex;
-        gap: 1rem;
-      }
-    }
+          <span>{data.event}</span>
+        </p>
+        <p>{data.description}</p>
+        <p class="article-meta">
+          {data.links.slides && <a href={data.links.slides}>Slides</a>}
+          {data.links.video && <a href={data.links.video}>Video</a>}
+          {data.links.post && <a href={data.links.post}>Post</a>}
+        </p>
+      </section>
+    ))
   }
-</style>
+</PageLayout>

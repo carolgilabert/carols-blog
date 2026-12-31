@@ -1,13 +1,11 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-
-const pageTitle = "Uses";
-const pageSubtitle = "My current setup and the tools I use daily.";
+import PageLayout from "@layouts/PageLayout.astro";
 ---
 
-<BaseLayout pageTitle={pageTitle} pageSubtitle={pageSubtitle}>
-  <h1>{pageTitle}</h1>
-
+<PageLayout
+  title="Uses"
+  description="My current setup and the tools I use daily."
+>
   <p>This is my current tech setup for development, research, and content creation:</p>
 
   <h2>💻 Hardware</h2>
@@ -44,5 +42,4 @@ const pageSubtitle = "My current setup and the tools I use daily.";
   <ul>
     <li><strong>Webcam:</strong> Insta360 Link 2C - 4K webcam for video calls and content creation</li>
   </ul>
-
-</BaseLayout>
+</PageLayout>

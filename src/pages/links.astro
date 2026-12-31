@@ -1,12 +1,12 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-
-const pageTitle = "Books";
-const pageSubtitle = "Some of my favorite books that have had the biggest impact on me";
+import PageLayout from "@layouts/PageLayout.astro";
 ---
 
-<BaseLayout pageTitle={pageTitle} pageSubtitle={pageSubtitle}>
-  <h1>The books I loved</h1>
+<PageLayout
+  title="Books"
+  heading="The books I loved"
+  description="Some of my favorite books that have had the biggest impact on me"
+>
   <p>Here are some of the books I've read that have had the biggest impact on me and the way I see the world (in no particular order):</p>
 
   <h2>Technology & Programming</h2>
@@ -123,4 +123,4 @@ const pageSubtitle = "Some of my favorite books that have had the biggest impact
   </ul>
 
   <p>Each of these books has shaped my perspective on technology, personal growth, education, or life in general. I highly recommend any of them depending on your interests and current challenges.</p>
-</BaseLayout>
+</PageLayout>

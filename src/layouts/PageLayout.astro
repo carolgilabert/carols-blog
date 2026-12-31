@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+}
+const { title, description, heading = title } = Astro.props;
+---
+
+<BaseLayout {title} {description} lang="en">
+  <header class="article-header graph-paper">
+    <h1>{heading}</h1>
+    <p class="article-description">{description}</p>
+  </header>
+  <div class="page-body prose"><slot /></div>
+</BaseLayout>

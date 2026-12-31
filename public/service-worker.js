@@ -1,14 +1,6 @@
+// The blog no longer uses a service worker. This removes the one that earlier
+// versions of the site registered in visitors' browsers.
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((allCaches) => {
-        return Promise.all(
-          allCaches.map((cacheToDelete) => {
-            return caches.delete(cacheToDelete);
-          }),
-        );
-      })
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil(self.registration.unregister());
 });
